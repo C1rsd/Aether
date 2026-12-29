@@ -1,0 +1,300 @@
+{
+  "name": "GitHub SDDM Themes Directory",
+  "count": 20,
+  "items": [
+    {
+      "id": "sddm-astronaut-theme",
+      "name": "sddm-astronaut-theme",
+      "author": "Keyitdev",
+      "repo_url": "https://github.com/Keyitdev/sddm-astronaut-theme",
+      "qt": "Qt6",
+      "animated": true,
+      "tags": [
+        "qt6",
+        "video",
+        "gif",
+        "10-presets"
+      ],
+      "note": "Fondos animados (video/GIF), teclado virtual y 10+ temas.",
+      "install_cmd": "git clone --depth=1 https://github.com/Keyitdev/sddm-astronaut-theme && cd sddm-astronaut-theme && ./setup.sh"
+    },
+    {
+      "id": "silent-sddm",
+      "name": "SilentSDDM",
+      "author": "uiriansan",
+      "repo_url": "https://github.com/uiriansan/SilentSDDM",
+      "qt": "Qt6",
+      "animated": true,
+      "tags": [
+        "qt6",
+        "video",
+        "customizable",
+        "aur"
+      ],
+      "note": "Muy personalizable (200+ opciones), SDDM >= 0.21.",
+      "install_cmd": "yay -S sddm-silent-theme-git"
+    },
+    {
+      "id": "aerial-sddm-theme",
+      "name": "aerial-sddm-theme",
+      "author": "3ximus",
+      "repo_url": "https://github.com/3ximus/aerial-sddm-theme",
+      "qt": "Qt5",
+      "animated": true,
+      "tags": [
+        "video",
+        "aerial",
+        "day-night"
+      ],
+      "note": "Videos estilo Apple TV Aerial con playlist día/noche.",
+      "install_cmd": "git clone https://github.com/3ximus/aerial-sddm-theme && sudo mv aerial-sddm-theme /usr/share/sddm/themes/"
+    },
+    {
+      "id": "sddm-theme-corners",
+      "name": "sddm-theme-corners",
+      "author": "aczw",
+      "repo_url": "https://github.com/aczw/sddm-theme-corners",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "minimal",
+        "corners",
+        "aur"
+      ],
+      "note": "Controles limpios en las esquinas, colores y radio editables.",
+      "install_cmd": "paru -S sddm-theme-corners-git"
+    },
+    {
+      "id": "sddm-lain-wired-theme",
+      "name": "sddm-lain-wired-theme",
+      "author": "lll2yu",
+      "repo_url": "https://github.com/lll2yu/sddm-lain-wired-theme",
+      "qt": "Qt5",
+      "animated": true,
+      "tags": [
+        "anime",
+        "1366x768",
+        "aur"
+      ],
+      "note": "Inspirado en Serial Experiments Lain; adaptado para 1366×768.",
+      "install_cmd": "yay -S sddm-lain-wired-theme"
+    },
+    {
+      "id": "tokyo-night-sddm",
+      "name": "tokyo-night-sddm",
+      "author": "siddrs",
+      "repo_url": "https://github.com/siddrs/tokyo-night-sddm",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "tokyo-night",
+        "dark",
+        "aur"
+      ],
+      "note": "Paleta Tokyo Night basada en Sugar Dark.",
+      "install_cmd": "yay -S sddm-theme-tokyo-night"
+    },
+    {
+      "id": "sddm-slice",
+      "name": "sddm-slice",
+      "author": "EricKotato",
+      "repo_url": "https://github.com/EricKotato/sddm-slice",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "minimal",
+        "dark",
+        "parallax"
+      ],
+      "note": "Tema oscuro simple con parallax y login manual opcional.",
+      "install_cmd": "git clone https://github.com/EricKotato/sddm-slice && sudo mv sddm-slice /usr/share/sddm/themes/"
+    },
+    {
+      "id": "ii-sddm-theme",
+      "name": "ii-sddm-theme",
+      "author": "3d3f",
+      "repo_url": "https://github.com/3d3f/ii-sddm-theme",
+      "qt": "Qt6",
+      "animated": false,
+      "tags": [
+        "hyprland",
+        "matugen",
+        "arch"
+      ],
+      "note": "Estilo illogical-impulse con integración automática Matugen.",
+      "install_cmd": "git clone https://github.com/3d3f/ii-sddm-theme"
+    },
+    {
+      "id": "sddm-deepin",
+      "name": "sddm-deepin",
+      "author": "Match-Yang",
+      "repo_url": "https://github.com/Match-Yang/sddm-deepin",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "deepin",
+        "clean"
+      ],
+      "note": "Diseño limpio inspirado en Deepin Session UI.",
+      "install_cmd": "git clone https://github.com/Match-Yang/sddm-deepin && cd sddm-deepin && ./install.sh"
+    },
+    {
+      "id": "sddm-themes-glass",
+      "name": "sddm-themes (Glass Suite)",
+      "author": "amitpadhan525",
+      "repo_url": "https://github.com/amitpadhan525/sddm-themes",
+      "qt": "Qt6",
+      "animated": false,
+      "tags": [
+        "qt6",
+        "glassmorphism",
+        "neon"
+      ],
+      "note": "Suite con GreenShift, OrangeShift, Nebula y Midnight Current.",
+      "install_cmd": "git clone https://github.com/amitpadhan525/sddm-themes"
+    },
+    {
+      "id": "catppuccin-sddm",
+      "name": "catppuccin/sddm",
+      "author": "catppuccin",
+      "repo_url": "https://github.com/catppuccin/sddm",
+      "qt": "Qt6",
+      "animated": false,
+      "tags": [
+        "catppuccin",
+        "pastel",
+        "wayland"
+      ],
+      "note": "Tema oficial pastel Catppuccin en múltiples sabores.",
+      "install_cmd": "git clone https://github.com/catppuccin/sddm"
+    },
+    {
+      "id": "where-is-my-sddm-theme",
+      "name": "where-is-my-sddm-theme",
+      "author": "stepanzubkov",
+      "repo_url": "https://github.com/stepanzubkov/where-is-my-sddm-theme",
+      "qt": "Qt6",
+      "animated": false,
+      "tags": [
+        "ultra-minimal",
+        "qt6",
+        "qt5"
+      ],
+      "note": "Ultra minimalista: solo fondo/negro y campo de contraseña.",
+      "install_cmd": "git clone https://github.com/stepanzubkov/where-is-my-sddm-theme && cd where-is-my-sddm-theme && sudo ./install.sh"
+    },
+    {
+      "id": "catppuccin-wimst",
+      "name": "catppuccin/where-is-my-sddm-theme",
+      "author": "catppuccin",
+      "repo_url": "https://github.com/catppuccin/where-is-my-sddm-theme",
+      "qt": "Qt6",
+      "animated": false,
+      "tags": [
+        "catppuccin",
+        "minimal"
+      ],
+      "note": "Configuraciones Catppuccin para where-is-my-sddm-theme.",
+      "install_cmd": "git clone https://github.com/catppuccin/where-is-my-sddm-theme"
+    },
+    {
+      "id": "sddm-rose-pine",
+      "name": "sddm-rose-pine",
+      "author": "lwndhrst",
+      "repo_url": "https://github.com/lwndhrst/sddm-rose-pine",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "rose-pine",
+        "dark"
+      ],
+      "note": "Paleta Rosé Pine oscura basada en Sugar Dark.",
+      "install_cmd": "git clone https://github.com/lwndhrst/sddm-rose-pine && sudo mv sddm-rose-pine /usr/share/sddm/themes/"
+    },
+    {
+      "id": "sddm-sugar-dark",
+      "name": "sddm-sugar-dark",
+      "author": "MarianArlt",
+      "repo_url": "https://github.com/MarianArlt/sddm-sugar-dark",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "classic",
+        "customizable"
+      ],
+      "note": "El clásico Sugar Dark con 27 variables en theme.conf.",
+      "install_cmd": "git clone https://github.com/MarianArlt/sddm-sugar-dark && sudo mv sddm-sugar-dark /usr/share/sddm/themes/"
+    },
+    {
+      "id": "sddm-chili",
+      "name": "sddm-chili",
+      "author": "MarianArlt",
+      "repo_url": "https://github.com/MarianArlt/sddm-chili",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "classic",
+        "blur"
+      ],
+      "note": "Tema limpio con blur configurable y estilo minimalista.",
+      "install_cmd": "git clone https://github.com/MarianArlt/sddm-chili && sudo mv sddm-chili /usr/share/sddm/themes/"
+    },
+    {
+      "id": "nord-sddm",
+      "name": "nord-sddm",
+      "author": "nautilor",
+      "repo_url": "https://github.com/nautilor/nord-sddm",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "nord",
+        "dark"
+      ],
+      "note": "Adaptación SDDM con la paleta ártica Nord.",
+      "install_cmd": "git clone https://github.com/nautilor/nord-sddm && sudo mv nord-sddm/Nord /usr/share/sddm/themes/"
+    },
+    {
+      "id": "sddm-gruvbox",
+      "name": "sddm-gruvbox",
+      "author": "he1senbrg",
+      "repo_url": "https://github.com/he1senbrg/sddm-gruvbox",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "gruvbox",
+        "retro"
+      ],
+      "note": "Paleta cálida retro Gruvbox para SDDM.",
+      "install_cmd": "git clone https://github.com/he1senbrg/sddm-gruvbox && sudo mv sddm-gruvbox /usr/share/sddm/themes/"
+    },
+    {
+      "id": "simple-sddm-2",
+      "name": "simple-sddm-2",
+      "author": "JaKooLit",
+      "repo_url": "https://github.com/JaKooLit/simple-sddm-2",
+      "qt": "Qt6",
+      "animated": false,
+      "tags": [
+        "qt6",
+        "hyprland",
+        "simple"
+      ],
+      "note": "Tema moderno Qt6 de JaKooLit para Hyprland.",
+      "install_cmd": "git clone https://github.com/JaKooLit/simple-sddm-2 && sudo mv simple-sddm-2 /usr/share/sddm/themes/"
+    },
+    {
+      "id": "simple-sddm",
+      "name": "simple-sddm",
+      "author": "JaKooLit",
+      "repo_url": "https://github.com/JaKooLit/simple-sddm",
+      "qt": "Qt5",
+      "animated": false,
+      "tags": [
+        "qt5",
+        "simple"
+      ],
+      "note": "Versión clásica ligera Qt5 de JaKooLit.",
+      "install_cmd": "git clone https://github.com/JaKooLit/simple-sddm && sudo mv simple-sddm /usr/share/sddm/themes/"
+    }
+  ]
+}

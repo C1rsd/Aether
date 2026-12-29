@@ -1,0 +1,11 @@
+{
+  "id": "aether-nord-theme",
+  "name": "Tema Nord Frost (UI)",
+  "version": "1.0.0",
+  "author": "AETHER × WallPin",
+  "description": "Plugin de personalización de interfaz con paleta Nord ártica y bordes suaves.",
+  "entry": "theme.css",
+  "args": [],
+  "kind": "theme",
+  "tags": ["theme", "ui", "nord", "minimal"]
+}

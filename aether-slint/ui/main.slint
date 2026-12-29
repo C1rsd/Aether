@@ -1,0 +1,360 @@
+import { LineEdit, ScrollView } from "std-widgets.slint";
+
+export struct CardItem {
+    id: int,
+    title: string,
+    creator: string,
+    category: string,
+    badge: string,
+    symbol: string,
+    palette: color,
+    accent: color,
+}
+
+component NavItem inherits Rectangle {
+    in property <string> label;
+    in property <string> glyph;
+    in property <bool> active: false;
+    callback chosen();
+
+    height: 40px;
+    border-radius: 10px;
+    background: active ? #222b3b : transparent;
+
+    HorizontalLayout {
+        padding-left: 13px;
+        padding-right: 10px;
+        spacing: 12px;
+        alignment: center;
+
+        Text {
+            text: glyph;
+            color: active ? #a9c8ff : #778398;
+            font-size: 16px;
+            width: 20px;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: label;
+            color: active ? #f1f5fc : #9aa5b5;
+            font-size: 13px;
+            font-weight: active ? 650 : 500;
+            vertical-alignment: center;
+        }
+        Rectangle { horizontal-stretch: 1; }
+        if active: Rectangle {
+            width: 3px;
+            height: 18px;
+            border-radius: 2px;
+            background: #83aaff;
+        }
+    }
+    TouchArea { clicked => { root.chosen(); } }
+}
+
+component WallpaperCard inherits Rectangle {
+    in property <CardItem> item;
+    in property <bool> is-selected: false;
+    callback selected(CardItem);
+
+    width: 256px;
+    height: 224px;
+    border-radius: 15px;
+    background: #171d28;
+    border-width: is-selected ? 2px : 1px;
+    border-color: is-selected ? #83aaff : #242f42;
+    clip: true;
+
+    Rectangle {
+        x: 0px; y: 0px;
+        width: 100%; height: 158px;
+        background: item.palette;
+        clip: true;
+
+        Rectangle {
+            x: 34px; y: 23px; width: 118px; height: 118px;
+            border-radius: 59px;
+            background: item.accent;
+            opacity: 0.72;
+        }
+        Rectangle {
+            x: 86px; y: 49px; width: 96px; height: 96px;
+            border-radius: 48px;
+            background: #e7efff;
+            opacity: 0.16;
+        }
+        Rectangle {
+            x: 0px; y: 118px; width: 100%; height: 40px;
+            background: #080d18;
+            opacity: 0.28;
+        }
+        Text {
+            x: 14px; y: 12px;
+            text: item.category;
+            color: #f5f7fc;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        Text {
+            x: 0px; y: 54px;
+            width: 100%;
+            text: item.symbol;
+            color: #ffffff;
+            font-size: 38px;
+            font-weight: 300;
+            horizontal-alignment: center;
+        }
+        Text {
+            x: 14px; y: 132px;
+            text: item.badge;
+            color: #dce6f7;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    }
+
+    VerticalLayout {
+        y: 158px;
+        height: 66px;
+        padding: 11px 13px;
+        spacing: 4px;
+        Text {
+            text: item.title;
+            color: #eef2f9;
+            font-size: 13px;
+            font-weight: 650;
+            overflow: elide;
+        }
+        Text {
+            text: item.creator;
+            color: #8995a8;
+            font-size: 10px;
+            overflow: elide;
+        }
+    }
+
+    TouchArea { clicked => { root.selected(item); } }
+}
+
+export component MainWindow inherits Window {
+    title: "AETHER × WallPin — Native (v2.3.1.0)";
+    width: 1280px;
+    height: 820px;
+    min-width: 1020px;
+    min-height: 680px;
+    background: #0c1018;
+
+    in-out property <string> active-page: "Discover";
+    in-out property <string> active-filter: "all";
+    in-out property <string> active-monitor: "default";
+    in-out property <string> session-label: "Detectando...";
+    in-out property <string> status-message: "Motor listo";
+    in-out property <int> selected-id: -1;
+    in-out property <string> selected-wallpaper: "NEBULA / AFTERGLOW";
+    in-out property <string> search-query: "";
+    in property <[CardItem]> cards: [];
+
+    callback search_changed(string);
+    callback filter_changed(string);
+    callback apply_wallpaper(int);
+    callback scan_workshop();
+    callback stop_engine();
+
+    VerticalLayout {
+        spacing: 0px;
+
+        // Top bar
+        Rectangle {
+            height: 58px;
+            background: #101621;
+            border-width: 1px;
+            border-color: #202a39;
+
+            HorizontalLayout {
+                padding-left: 22px;
+                padding-right: 22px;
+                spacing: 14px;
+                alignment: center;
+
+                Text { text: "AETHER"; color: #f3f6fc; font-size: 15px; font-weight: 800; letter-spacing: 2px; }
+                Rectangle { width: 5px; height: 5px; border-radius: 3px; background: #83aaff; }
+                Text { text: "WALLPIN v2.3.1.0"; color: #718096; font-size: 9px; letter-spacing: 1.5px; }
+                Rectangle { horizontal-stretch: 1; }
+
+                Rectangle {
+                    width: 320px; height: 34px;
+                    border-radius: 9px;
+                    background: #171f2c;
+                    border-width: 1px;
+                    border-color: #283447;
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        spacing: 8px;
+                        alignment: center;
+                        Text { text: "⌕"; color: #8493a8; font-size: 17px; }
+                        LineEdit {
+                            placeholder-text: "Buscar fondos, creadores, plugins...";
+                            text <=> root.search-query;
+                            font-size: 11px;
+                            horizontal-stretch: 1;
+                            edited(val) => { root.search_changed(val); }
+                        }
+                        Text { text: "Ctrl+K"; color: #647188; font-size: 9px; }
+                    }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 0px;
+
+            // Sidebar
+            Rectangle {
+                width: 222px;
+                background: #101621;
+                border-width: 1px;
+                border-color: #202a39;
+
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 6px;
+
+                    Text { text: "WORKSPACE"; color: #647188; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
+                    NavItem { label: "Discover"; glyph: "◈"; active: root.active-page == "Discover"; chosen => { root.active-page = "Discover"; root.filter_changed("all"); } }
+                    NavItem { label: "Estéticos"; glyph: "▤"; active: root.active-page == "Estéticos"; chosen => { root.active-page = "Estéticos"; root.filter_changed("static"); } }
+                    NavItem { label: "Animados"; glyph: "✦"; active: root.active-page == "Animados"; chosen => { root.active-page = "Animados"; root.filter_changed("animated"); } }
+                    NavItem { label: "Plugins"; glyph: "▦"; active: root.active-page == "Plugins"; chosen => { root.active-page = "Plugins"; root.filter_changed("plugin"); } }
+
+                    Rectangle { height: 14px; }
+                    Text { text: "ACCIONES"; color: #647188; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
+                    NavItem { label: "Escanear Workshop"; glyph: "↓"; active: false; chosen => { root.scan_workshop(); } }
+                    NavItem { label: "Detener motor"; glyph: "■"; active: false; chosen => { root.stop_engine(); } }
+
+                    Rectangle { vertical-stretch: 1; }
+                    Rectangle {
+                        border-radius: 12px;
+                        background: #182335;
+                        padding: 12px;
+                        VerticalLayout {
+                            padding: 12px;
+                            spacing: 6px;
+                            Text { text: "SESIÓN DETECTADA"; color: #a9c8ff; font-size: 8px; font-weight: 800; letter-spacing: 1px; }
+                            Text { text: root.session-label; color: #e6edf8; font-size: 11px; font-weight: 600; wrap: word-wrap; }
+                            Text { text: "Motor: local / opcional WE"; color: #8b9bb2; font-size: 9px; }
+                        }
+                    }
+                }
+            }
+
+            // Main content
+            Rectangle {
+                background: #0c1018;
+                horizontal-stretch: 1;
+
+                VerticalLayout {
+                    padding: 26px;
+                    spacing: 18px;
+
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: center;
+                        VerticalLayout {
+                            spacing: 4px;
+                            Text { text: root.active-page == "Discover" ? "Discover wallpapers" : root.active-page; color: #f0f4fb; font-size: 24px; font-weight: 750; }
+                            Text { text: root.status-message; color: #8390a3; font-size: 11px; }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        Rectangle {
+                            width: 146px; height: 34px;
+                            border-radius: 8px;
+                            background: #202b3b;
+                            border-width: 1px;
+                            border-color: #34445d;
+                            Text { text: "↓ Escanear Workshop"; color: #d9e5f8; font-size: 10px; font-weight: 650; horizontal-alignment: center; vertical-alignment: center; }
+                            TouchArea { clicked => { root.scan_workshop(); } }
+                        }
+                    }
+
+                    // Hero Banner (salto de línea corregido)
+                    Rectangle {
+                        height: 162px;
+                        border-radius: 17px;
+                        clip: true;
+                        background: #18273d;
+
+                        Rectangle { x: 640px; y: -90px; width: 320px; height: 320px; border-radius: 160px; background: #536f9b; opacity: 0.24; }
+                        Rectangle { x: 770px; y: -15px; width: 210px; height: 210px; border-radius: 105px; background: #9bb7e7; opacity: 0.12; }
+
+                        VerticalLayout {
+                            x: 28px; y: 22px;
+                            width: 440px;
+                            spacing: 8px;
+                            Text { text: "AETHER SELECTS  /  v3.6.0.0"; color: #9dbcf0; font-size: 9px; font-weight: 750; letter-spacing: 1.6px; }
+                            Text { text: "A quieter kind\nof atmosphere."; color: #f4f7fc; font-size: 24px; font-weight: 750; }
+                            Text { text: "Conectado en vivo a SQLite, Steam Workshop y motores locales."; color: #b0bfd4; font-size: 10px; }
+                        }
+                        Text {
+                            x: 680px; y: 64px;
+                            width: 240px;
+                            text: "A E T H E R";
+                            color: #e7f0ff;
+                            font-size: 24px;
+                            font-weight: 300;
+                            letter-spacing: 8px;
+                            horizontal-alignment: center;
+                            opacity: 0.72;
+                        }
+                    }
+
+                    // Grid de tarjetas
+                    ScrollView {
+                        vertical-stretch: 1;
+                        HorizontalLayout {
+                            spacing: 14px;
+                            for item in root.cards: WallpaperCard {
+                                item: item;
+                                is-selected: root.selected-id == item.id;
+                                selected(it) => {
+                                    root.selected-id = it.id;
+                                    root.selected-wallpaper = it.title;
+                                }
+                            }
+                        }
+                    }
+
+                    // Barra inferior NOW SELECTED
+                    Rectangle {
+                        height: 60px;
+                        background: #111925;
+                        border-radius: 12px;
+                        border-width: 1px;
+                        border-color: #202d40;
+                        HorizontalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+                            alignment: center;
+                            VerticalLayout {
+                                spacing: 3px;
+                                Text { text: "NOW SELECTED"; color: #6f819b; font-size: 8px; font-weight: 750; letter-spacing: 1.3px; }
+                                Text { text: root.selected-wallpaper; color: #e7edf7; font-size: 12px; font-weight: 650; }
+                            }
+                            Rectangle { horizontal-stretch: 1; }
+                            Text { text: "Monitor: " + root.active-monitor; color: #8493a8; font-size: 10px; }
+                            Rectangle {
+                                width: 122px; height: 34px;
+                                border-radius: 8px;
+                                background: #83aaff;
+                                Text { text: "Apply wallpaper"; color: #0c1422; font-size: 10px; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+                                TouchArea { clicked => { root.apply_wallpaper(root.selected-id); } }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

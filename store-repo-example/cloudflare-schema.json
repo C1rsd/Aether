@@ -1,0 +1,26 @@
+{
+  "schema": "aether-feed/v1",
+  "provider": "Cloudflare Workers + R2 + D1",
+  "takedown_contact": "reportes@tu-dominio.com",
+  "endpoint_example": "https://api.tu-dominio.com/v1/feed",
+  "item_fields": {
+    "id": "string (UUID)",
+    "title": "string",
+    "kind": "static | video | scene | sddm",
+    "file_url": "string (R2 public/signed URL)",
+    "thumb_url": "string (R2 WebP thumbnail URL)",
+    "resolution": "string (e.g. 1366x768, 1920x1080, 3840x2160)",
+    "quality_tier": "768p | 1080p | 2K | 4K | 8K",
+    "format": "JPG | PNG | WEBP | MP4 | WEBM | ZIP",
+    "file_size": "integer (bytes)",
+    "sha256": "string (64 hex chars, deduplication key)",
+    "author": "string",
+    "author_url": "string (artist social/portfolio URL)",
+    "source_url": "string (original source URL)",
+    "license": "Propia / OC | CC0 | CC BY 4.0 | CC BY-SA 4.0 | Uso personal con permiso",
+    "is_original": "boolean",
+    "resonance_avg": "number (1.0 - 5.0)",
+    "resonance_votes": "integer",
+    "tags": "array<string>"
+  }
+}

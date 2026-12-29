@@ -1,0 +1,48 @@
+{
+  "name": "AETHER × WallPin Community Store",
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "aether-mist-4k",
+      "title": "AETHER Mist Horizon",
+      "author": "Comunidad AETHER",
+      "kind": "static",
+      "resolution": "3840x2160",
+      "size_human": "3.2 MB",
+      "score_avg": 4.9,
+      "tags": ["minimal", "4k", "dark", "estetico"],
+      "description": "Paisaje atmosférico minimalista optimizado para monitores 1080p, 1366×768 y 4K.",
+      "url": "https://tu-repo.example/wallpapers/aether-mist-4k.png",
+      "thumb_url": "",
+      "sha256": ""
+    },
+    {
+      "id": "neon-rain-loop",
+      "title": "Neon Rain Loop (60 FPS)",
+      "author": "Copri",
+      "kind": "animated",
+      "resolution": "1920x1080",
+      "size_human": "18.4 MB",
+      "score_avg": 4.8,
+      "tags": ["cyberpunk", "rain", "animated", "60fps"],
+      "description": "Loop de lluvia nocturna optimizado con decodificación por hardware.",
+      "url": "https://tu-repo.example/wallpapers/neon-rain-loop.mp4",
+      "thumb_url": "",
+      "sha256": ""
+    },
+    {
+      "id": "sddm-aether-zen",
+      "title": "SDDM AETHER Zen Pack",
+      "author": "AETHER Team",
+      "kind": "sddm",
+      "resolution": "1920x1080",
+      "size_human": "1.1 MB",
+      "score_avg": 4.7,
+      "tags": ["sddm", "arch", "minimal", "login"],
+      "description": "Tema de inicio de sesión Qt6 minimalista con barra inferior.",
+      "url": "https://tu-repo.example/sddm/sddm-aether-zen.zip",
+      "thumb_url": "",
+      "sha256": ""
+    }
+  ]
+}

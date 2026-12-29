@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=AETHER × WallPin
+Comment=Gestor de fondos estáticos, videos y escenas animadas para Linux (v3.6.0.0)
+Exec=__WALLPIN_EXEC__
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Type=Application
+Categories=Graphics;Utility;DesktopSettings;
+Keywords=wallpaper;aether;wallpin;rust;slint;pinterest;plugins;

@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aether — v3.6.0.0</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/improvements.css" />
+</head>
+<body data-view="explore">
+  <div class="app-shell">
+    <!-- Top Application Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">AETHER</span>
+        <span class="brand-dot"></span>
+        <span class="brand-sub">v3.6.0.0</span>
+      </div>
+
+      <div class="cmd-trigger">
+        <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.38l4.23 4.24 1.41-1.42-4.23-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        <input id="searchInput" type="search" data-i18n-placeholder="search_ph" placeholder="Buscar fondos, etiquetas, formatos (MP4, 4K, WE)..." />
+        <kbd>Ctrl+K</kbd>
+      </div>
+
+      <div class="topbar-right">
+        <select id="langSelect" class="pill-select" title="Idioma / Language" aria-label="Idioma">
+          <option value="es">ES · Español</option>
+          <option value="en">EN · English</option>
+          <option value="pt">PT · Português</option>
+          <option value="ru">RU · Русский</option>
+          <option value="zh">ZH · 中文</option>
+          <option value="hi">HI · हिन्दी</option>
+        </select>
+        <select id="monitorSelect" class="pill-select" title="Monitor destino"></select>
+        <button class="btn-outline" id="densityToggleBtn" type="button" title="Modo compacto / normal">⊞</button>
+        <button class="btn-primary" id="topUploadBtn" type="button" data-i18n="top_import">+ Publicar</button>
+        <button class="account-chip" id="accountBtn" type="button" title="Tu cuenta">
+          <span class="avatar-dot" id="avatarInitial">?</span>
+          <span id="accountLabel" data-i18n="top_login">Entrar</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <aside class="sidebar">
+        <div class="nav-group-label" data-i18n="group_main">MENÚ PRINCIPAL</div>
+        <button class="nav-btn active" data-view="explore" type="button"><span class="glyph">◈</span><span data-i18n="nav_home">Inicio</span></button>
+        <button class="nav-btn" data-view="search" type="button"><span class="glyph">⌕</span><span data-i18n="nav_search">Buscar</span></button>
+        <button class="nav-btn" data-view="boards" type="button"><span class="glyph">▦</span><span data-i18n="nav_saved">Guardado</span></button>
+        <button class="nav-btn" data-view="stats" type="button"><span class="glyph">◫</span><span data-i18n="nav_stats">Estadísticas</span></button>
+        <button class="nav-btn" data-view="creators" type="button"><span class="glyph">◆</span><span data-i18n="nav_profile">Perfil</span></button>
+
+        <div class="nav-group-label" style="margin-top:14px;" data-i18n="group_tools">HERRAMIENTAS</div>
+        <button class="nav-btn" data-view="plugins" type="button"><span class="glyph">⬡</span><span data-i18n="nav_plugins">Plugins & Temas</span></button>
+        <button class="nav-btn" data-view="sddm" type="button"><span class="glyph">▣</span><span data-i18n="nav_sddm">SDDM Login</span></button>
+        <button class="nav-btn" data-view="store" type="button"><span class="glyph">☁</span><span data-i18n="saved_cloud_hint">Tienda Cloud</span></button>
+
+        <div class="nav-group-label advanced-sidebar" style="margin-top:16px;" data-i18n="group_filters">FILTROS</div>
+        <label class="side-filter advanced-sidebar"><span data-i18n="filters_orientation">Orientación</span>
+          <select id="orientationFilter" class="input-field compact">
+            <option value="all" data-i18n="filter_all">Todas</option>
+            <option value="landscape" data-i18n="filter_landscape">16:9 / Horizontal</option>
+            <option value="ultrawide" data-i18n="filter_ultrawide">21:9 Ultrawide</option>
+            <option value="4k" data-i18n="filter_4k">4K UHD</option>
+            <option value="portrait" data-i18n="filter_portrait">9:16 Vertical</option>
+            <option value="square" data-i18n="filter_square">1:1 Cuadrado</option>
+          </select>
+        </label>
+        <label class="side-filter advanced-sidebar"><span data-i18n="filters_resolution">Resolución</span>
+          <select id="resolutionFilter" class="input-field compact">
+            <option value="all" data-i18n="filter_all">Todas</option>
+          </select>
+        </label>
+        <button class="mini-action-btn advanced-sidebar" id="myMonitorFilterBtn" type="button" data-i18n="my_monitor">◎ Mi monitor</button>
+        <label class="side-filter advanced-sidebar"><span data-i18n="filters_rating">Clasificación</span>
+          <select id="ratingFilter" class="input-field compact">
+            <option value="all" data-i18n="filter_all">Todas</option>
+            <option value="everyone" data-i18n="filter_everyone">Everyone</option>
+            <option value="questionable" data-i18n="filter_questionable">Questionable</option>
+            <option value="mature" data-i18n="filter_mature">Mature</option>
+          </select>
+        </label>
+        <label class="side-filter advanced-sidebar"><span data-i18n="filters_score">Resonancia mín. (◆)</span>
+          <select id="minScoreFilter" class="input-field compact">
+            <option value="0" data-i18n="filter_all">Todas</option>
+            <option value="3">3◆ Órbita o más</option>
+            <option value="4">4◆ Pulso o más</option>
+            <option value="5">5◆ Solo Eclipse</option>
+          </select>
+        </label>
+        <label class="side-filter advanced-sidebar"><span data-i18n="filters_exclude">Excluir tags</span>
+          <input id="excludeTagsInput" class="input-field compact" type="text" placeholder="ej: anime, mature" />
+        </label>
+
+        <div class="nav-group-label advanced-sidebar" style="margin-top:14px;" data-i18n="group_power">ENERGÍA & PERFIL</div>
+        <div class="power-widget advanced-sidebar">
+          <div class="power-status" id="powerStatusLabel">Detectando...</div>
+          <div class="preset-pills" id="presetPills">
+            <button type="button" data-preset="eco">Eco</button>
+            <button type="button" data-preset="balanced">Bal.</button>
+            <button type="button" data-preset="ultra">Ultra</button>
+          </div>
+        </div>
+
+        <div class="nav-group-label" style="margin-top:14px;" data-i18n="group_explore">EXPLORE</div>
+        <button class="nav-btn" id="openUploadBtn" type="button"><span class="glyph">＋</span><span data-i18n="nav_upload">Publicar fondo</span></button>
+        <button class="nav-btn" id="openSettingsBtn" type="button"><span class="glyph">⚙</span><span data-i18n="nav_settings">Ajustes</span></button>
+
+        <div class="sidebar-footer">
+          <div class="aether-card">
+            <div class="aether-card-eyebrow">AETHER × RUST</div>
+            <div class="aether-card-title" data-i18n="sidebar_tagline">Tu escritorio, tu atmósfera.</div>
+            <div class="aether-card-meta" id="sessionLabel">Detectando...</div>
+            <button class="stop-btn" id="stopAllBtn" type="button" hidden data-i18n="stop_engine">Detener motor</button>
+          </div>
+          <div class="social-row" aria-label="Comunidad y redes de Aether">
+            <a class="social-icon" href="https://www.instagram.com/cr1st_0f?bqrl=dDlmeWxhYnJyZGpo" target="_blank" rel="noopener noreferrer" title="Instagram (@cr1st_0f)" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            </a>
+            <a class="social-icon" href="https://www.threads.com/@cr1st_0f" target="_blank" rel="noopener noreferrer" title="Threads (@cr1st_0f)" aria-label="Threads">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.025 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg>
+            </a>
+            <a class="social-icon" href="https://x.com/cris_0cris" target="_blank" rel="noopener noreferrer" title="X (@cris_0cris)" aria-label="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="social-icon" href="https://www.reddit.com/u/cr1__tho/s/5bgE2wG6bp" target="_blank" rel="noopener noreferrer" title="Reddit (u/cr1__tho)" aria-label="Reddit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0Zm5.568 13.758c.04.265.06.535.06.808 0 2.752-2.52 4.983-5.628 4.983s-5.628-2.23-5.628-4.983c0-.273.02-.543.06-.808a1.522 1.522 0 0 1-.68-1.264c0-.845.685-1.53 1.53-1.53.405 0 .774.158 1.047.415 1.028-.696 2.41-1.132 3.938-1.186l.747-3.516a.397.397 0 0 1 .472-.307l2.463.524a1.074 1.074 0 1 1-.162.774l-2.154-.458-.664 3.122c1.49.067 2.84.5 3.848 1.187a1.524 1.524 0 0 1 1.043-.412c.845 0 1.53.685 1.53 1.53 0 .523-.263.984-.662 1.26Zm-7.612-.833a1.032 1.032 0 1 0 0 2.064 1.032 1.032 0 0 0 0-2.064Zm4.088 0a1.032 1.032 0 1 0 0 2.064 1.032 1.032 0 0 0 0-2.064Zm-.31 3.748c-.65.475-1.493.702-2.734.702-1.24 0-2.084-.227-2.734-.702a.365.365 0 0 1 .43-.59c.512.374 1.224.558 2.304.558 1.08 0 1.792-.184 2.304-.558a.365.365 0 1 1 .43.59Z"/></svg>
+            </a>
+            <a class="social-icon" href="https://github.com/C1rsd/Aether" target="_blank" rel="noopener noreferrer" title="GitHub · C1rsd/Aether" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <!-- PayPal: dejá tu URL aquí y quitá 'hidden' cuando el proyecto esté listo para donaciones -->
+            <a class="social-icon social-paypal" id="paypalDonateLink" href="#" target="_blank" rel="noopener noreferrer" title="Apoyar Aether en PayPal (próximamente)" aria-label="PayPal" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106Zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471Z"/></svg>
+            </a>
+          </div>
+          <div class="version-row"><span id="engineLabel">Galería local · sin Wallpaper Engine</span><span>v3.6.0.0</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero-banner" id="heroBanner">
+          <div class="hero-orb orb-1" aria-hidden="true"></div>
+          <div class="hero-orb orb-2" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <span class="hero-eyebrow" data-i18n="hero_eyebrow">AETHER SELECTS / v3.6.0.0</span>
+            <h1 data-i18n="hero_title">Una atmósfera más serena.</h1>
+            <p data-i18n="hero_desc">Tus fondos, tus monitores y tu estilo en un solo lugar.</p>
+            <div class="hero-actions">
+              <button class="btn-light" id="heroUploadBtn" type="button" data-i18n="hero_upload">Subir fondo</button>
+              <button class="btn-outline" id="heroPluginBtn" type="button" data-i18n="hero_plugin">Instalar plugin (.zip)</button>
+            </div>
+          </div>
+          <div class="hero-wordmark" aria-hidden="true">A E T H E R</div>
+        </section>
+
+        <!-- Barra de filtros & tags -->
+        <section class="filter-row" id="filterRow">
+          <div class="chips-bar">
+            <button class="chip active" data-kind="all" type="button" data-i18n="kind_all">Todos</button>
+            <button class="chip" data-kind="static" type="button" data-i18n="kind_static">Estáticos</button>
+            <button class="chip" data-kind="animated" type="button" data-i18n="kind_animated">Animados</button>
+            <button class="chip" data-kind="video" type="button" data-i18n="kind_video">Video / GIF</button>
+            <button class="chip" data-kind="scene" type="button" data-i18n="kind_scene">Escena WE</button>
+            <button class="chip" data-kind="plugin" type="button" data-i18n="kind_plugin">Plugins</button>
+            <span class="chip-divider"></span>
+            <div id="dynamicTagChips" class="dynamic-chips"></div>
+          </div>
+          <button class="btn-outline" id="libraryToggleBtn" type="button" aria-pressed="false">Mi biblioteca</button>
+          <button class="btn-outline advanced-toggle" id="advancedFiltersBtn" type="button" data-i18n="advanced_filters">Filtros</button>
+          <select id="sortSelect" class="pill-select small">
+            <option value="recent" data-i18n="sort_recent">Sort: Recent</option>
+            <option value="popular" data-i18n="sort_popular">Sort: Popular</option>
+            <option value="score" data-i18n="sort_score">Sort: Resonancia (◆)</option>
+            <option value="downloads" data-i18n="sort_downloads">Sort: Applied</option>
+            <option value="fps" data-i18n="sort_fps">Sort: Highest FPS</option>
+            <option value="largest" data-i18n="sort_largest">Sort: File Size</option>
+          </select>
+        </section>
+
+        <section class="panel-box" id="boardsStrip" hidden>
+          <div class="panel-head">
+            <div><h3>Collections / Tableros</h3><p>Organizá tus fondos por estilo o monitor.</p></div>
+            <button class="btn-outline" id="newBoardBtn" type="button">+ Nuevo tablero</button>
+          </div>
+          <div class="boards-list" id="boardsList"></div>
+        </section>
+
+        <section class="panel-box" id="pluginsPanel" hidden>
+          <div class="panel-head">
+            <div><h3>Plugins, Extensiones &amp; Temas UI</h3><p>Instalá paquetes <code>.zip</code> con <code>plugin.json</code> o personalizá el programa con temas CSS.</p></div>
+            <button class="btn-light" id="openPluginUploadBtn" type="button">+ Instalar (.zip)</button>
+          </div>
+          <div class="plugin-toolbar">
+            <input id="pluginSearchInput" class="input-field compact" type="search" placeholder="Filtrar plugins..." style="max-width:240px;" />
+            <div class="preset-pills" id="pluginTypeFilter" style="display:flex;gap:6px;">
+              <button type="button" data-ptype="all" class="active">Todos</button>
+              <button type="button" data-ptype="web">Web</button>
+              <button type="button" data-ptype="theme">Temas UI</button>
+              <button type="button" data-ptype="source">Fuentes</button>
+              <button type="button" data-ptype="motor">Motor</button>
+            </div>
+            <div class="accent-swatches" title="Color de acento rápido">
+              <button type="button" data-accent="#83aaff" style="background:#83aaff;" aria-label="Aether"></button>
+              <button type="button" data-accent="#88c0d0" style="background:#88c0d0;" aria-label="Nord"></button>
+              <button type="button" data-accent="#34d399" style="background:#34d399;" aria-label="Esmeralda"></button>
+              <button type="button" data-accent="#a78bfa" style="background:#a78bfa;" aria-label="Violeta"></button>
+              <button type="button" data-accent="#fb7185" style="background:#fb7185;" aria-label="Rosa"></button>
+              <button type="button" class="btn-outline" id="resetUiThemeBtn" style="padding:3px 8px;font-size:0.7rem;">Reset</button>
+            </div>
+          </div>
+          <div class="plugins-grid" id="pluginsGrid"></div>
+        </section>
+
+        <section class="panel-box workshop-bar" id="workshopBanner" hidden>
+          <div><h3>Steam Workshop local</h3><p>Importá automáticamente tus suscripciones de Wallpaper Engine (431960).</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-outline" id="scanLocalBtn" type="button">Escanear carpetas locales</button>
+            <button class="btn-light" id="scanWorkshopBtn" type="button">Escanear Workshop</button>
+          </div>
+        </section>
+
+        <section class="panel-box" id="playlistsPanel" hidden>
+          <div class="panel-head">
+            <div><h3>Playlists y rotación</h3><p>Agrupá fondos y rotalos cada X minutos o con un clic.</p></div>
+            <button class="btn-outline" id="newPlaylistBtn" type="button">+ Nueva playlist</button>
+          </div>
+          <div class="boards-list" id="playlistsList"></div>
+          <div style="margin-top:14px;padding:12px;border-radius:12px;border:1px solid rgba(131,170,255,.22);background:rgba(131,170,255,.05);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:13px;">☀ / ☾ Playlists Día & Noche</strong>
+              <label class="checkbox-row"><input id="dayNightEnabled" type="checkbox" /><span>Activar cambio automático</span></label>
+            </div>
+            <div class="control-grid">
+              <label class="field-label">Playlist de día
+                <select id="dayPlaylistSelect" class="input-field compact"><option value="0">— Elegir —</option></select>
+              </label>
+              <label class="field-label">Inicio día (hora)
+                <input id="dayStartHour" class="input-field compact" type="number" min="0" max="23" value="7" />
+              </label>
+              <label class="field-label">Playlist de noche
+                <select id="nightPlaylistSelect" class="input-field compact"><option value="0">— Elegir —</option></select>
+              </label>
+              <label class="field-label">Inicio noche (hora)
+                <input id="nightStartHour" class="input-field compact" type="number" min="0" max="23" value="19" />
+              </label>
+            </div>
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <button class="btn-outline" id="saveDayNightBtn" type="button">Guardar horario Día/Noche</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-box" id="sddmPanel" hidden>
+          <div class="tabs-bar sddm-tabs">
+            <button class="tab-btn active" type="button" data-sddm-tab="local">Mi SDDM local</button>
+            <button class="tab-btn" type="button" data-sddm-tab="repos">Repositorios GitHub</button>
+          </div>
+          <div id="sddmLocalPane">
+          <div class="panel-head">
+            <div><h3 data-i18n="sddm_local_title">Tu pantalla de inicio local</h3><p id="sddmStatusText">Cargando estado de SDDM...</p></div>
+            <div class="sddm-local-status" id="sddmLocalStatus"></div>
+          </div>
+          <p class="muted-small" style="margin-top:8px;" data-i18n="sddm_local_desc">Prepará un fondo de tu galería para generar el tema SDDM. Los repositorios de GitHub son una sección aparte.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+            <button class="btn-outline" id="sddmPrepareBtn" type="button" data-i18n="sddm_prepare">Preparar fondo</button>
+            <button class="btn-primary" id="sddmApplyLocalBtn" type="button" data-i18n="sddm_apply">Instalar en SDDM</button>
+            <button class="btn-outline" id="sddmTestBtn" type="button" data-i18n="sddm_preview">Probar vista previa</button>
+          </div>
+          <div class="sddm-layout-bar" id="sddmLayoutBar">
+            <button type="button" data-layout="glass" class="active">AETHER Glass</button>
+            <button type="button" data-layout="split">AETHER Split</button>
+            <button type="button" data-layout="zen">AETHER Zen</button>
+          </div>
+          <div class="sddm-preview-card" id="sddmPreviewCard">
+            <div class="sddm-preview-clock">09:42</div>
+            <div class="sddm-preview-glass">
+              <div class="sddm-preview-title">AETHER × WALLPIN</div>
+              <div class="sddm-preview-pill">Usuario</div>
+              <div class="sddm-preview-pill">••••••••</div>
+            </div>
+          </div>
+          </div>
+          <div id="sddmReposPane" hidden>
+          <div style="margin-top:16px;">
+            <div class="panel-head" style="margin-bottom:10px;">
+              <div><h4 style="margin:0;" data-i18n="sddm_github_title">Temas SDDM de GitHub</h4><p class="muted-small" style="margin:2px 0 0;" data-i18n="sddm_github_desc">Repositorios externos; copiá el comando si querés instalarlos manualmente.</p></div>
+              <input id="sddmRepoSearch" class="input-field compact" type="search" placeholder="Buscar tema SDDM..." style="max-width:220px;" />
+            </div>
+            <div class="preset-pills" id="sddmQtFilter" style="display:flex;gap:6px;margin-bottom:10px;">
+              <button type="button" data-qt="all" class="active">Todos</button>
+              <button type="button" data-qt="Qt6">Qt6</button>
+              <button type="button" data-qt="Qt5">Qt5</button>
+              <button type="button" data-qt="animated">Animados</button>
+            </div>
+            <div class="plugins-grid" id="sddmReposGrid"></div>
+          </div>
+          </div>
+        </section>
+
+        <section class="panel-box" id="storePanel" hidden>
+          <div class="panel-head">
+            <div><h3>Tienda Cloud &amp; Repositorio</h3><p id="storeSubtitle">Catálogo de fondos estáticos, animados y temas SDDM con detección de duplicados.</p></div>
+            <div class="preset-pills" id="storeTypeFilter" style="display:flex;gap:6px;">
+              <button type="button" data-stype="all" class="active">Todos</button>
+              <button type="button" data-stype="static">Estáticos</button>
+              <button type="button" data-stype="animated">Animados</button>
+              <button type="button" data-stype="sddm">SDDM</button>
+            </div>
+          </div>
+          <div class="plugins-grid" id="storeGrid" style="margin-top:12px;"></div>
+        </section>
+
+        <section class="panel-box" id="statsPanel" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 data-i18n="stats_title">Estadísticas de tu biblioteca</h2>
+              <p class="muted-small" data-i18n="stats_sub">Resumen en tiempo real de tus fondos, almacenamiento, Resonancia ◆ y estado del motor.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-outline" id="checkMissingBtn" type="button">Verificar rutas rotas</button>
+              <button class="btn-outline" id="pruneMissingBtn" type="button" hidden>Limpiar rotas</button>
+              <button class="btn-outline" id="refreshStatsBtn" type="button">↻ Actualizar</button>
+            </div>
+          </div>
+          <div id="statsCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:16px;"></div>
+          <div id="statsBreakdownBox" style="margin-top:16px;"></div>
+        </section>
+
+        <section class="panel-box" id="creatorsPanel" hidden>
+          <div class="panel-head">
+            <div><h3>Perfiles de Creadores</h3><p>Ranking ordenado por votos de Resonancia (◆), likes y sus mejores fondos subidos.</p></div>
+          </div>
+          <div class="creators-grid" id="creatorsGrid" style="margin-top:12px;"></div>
+        </section>
+
+        <div class="inline-notice" id="engineNotice" hidden></div>
+
+        <section class="masonry-grid" id="masonryGrid" aria-live="polite"></section>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3 data-i18n="empty_title">Tu galería está lista para empezar</h3>
+          <p data-i18n="empty_desc">Subí un fondo, escaneá tus carpetas o agregá ejemplos originales de Aether para probar el motor.</p>
+          <div class="hero-actions" style="justify-content:center;">
+            <button class="btn-light" id="emptyUploadBtn" type="button" data-i18n="hero_upload">Subir fondo</button>
+            <button class="btn-outline" id="emptyDemoBtn" type="button" data-i18n="empty_demo">Agregar ejemplos</button>
+            <button class="btn-outline" id="emptyScanBtn" type="button" data-i18n="empty_scan">Escanear Workshop</button>
+          </div>
+          <div class="demo-note" data-i18n="demo_note">Los ejemplos son imágenes originales incluidas con Aether; no se aplicarán automáticamente.</div>
+        </div>
+
+        <footer class="now-selected-bar">
+          <div>
+            <div class="ns-label" data-i18n="now_selected">SELECCIONADO</div>
+            <div class="ns-title" id="nowSelectedTitle" data-i18n="no_selection">Ningún fondo seleccionado</div>
+          </div>
+          <div class="ns-right">
+            <span class="ns-meta" id="nowSelectedMeta" data-i18n="preview_mode">Modo preview</span>
+            <button class="btn-primary" id="nowApplyBtn" type="button" disabled data-i18n="apply_wallpaper">Aplicar fondo</button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="cmd-card">
+      <input id="cmdInput" type="text" placeholder="Buscá fondos, comandos o plugins... (Esc)" />
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Modal Cuenta (Login / Registro / Perfil) -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-card" style="width:min(440px,100%);">
+      <button class="modal-close" data-close="authModal" type="button">×</button>
+      <div id="authLoggedOut">
+        <h2>Tu cuenta WallPin</h2>
+        <div class="tabs-bar" style="margin-top:12px;">
+          <button class="tab-btn active" id="authLoginTab" type="button">Iniciar sesión</button>
+          <button class="tab-btn" id="authRegTab" type="button">Crear cuenta</button>
+        </div>
+        <form id="loginForm" class="form-stack">
+          <label class="field-label">Usuario <input id="loginUser" class="input-field" type="text" required /></label>
+          <label class="field-label">Contraseña <input id="loginPass" class="input-field" type="password" required /></label>
+          <button class="btn-primary" type="submit">Entrar</button>
+        </form>
+        <form id="registerForm" class="form-stack" hidden>
+          <label class="field-label">Usuario * <input id="regUser" class="input-field" type="text" minlength="3" required /></label>
+          <label class="field-label">Nombre visible <input id="regDisplay" class="input-field" type="text" placeholder="Cómo aparecerás en la galería" /></label>
+          <label class="field-label">Contraseña * (mín. 6) <input id="regPass" class="input-field" type="password" minlength="6" required /></label>
+          <label class="field-label">Bio corta <input id="regBio" class="input-field" type="text" placeholder="Creador de fondos minimalistas..." /></label>
+          <button class="btn-primary" type="submit">Crear cuenta</button>
+        </form>
+      </div>
+      <div id="authLoggedIn" hidden>
+        <h2 id="profileName"></h2>
+        <p class="muted-small" id="profileUsername"></p>
+        <p id="profileBio" style="font-size:0.88rem;line-height:1.45;"></p>
+        <div class="modal-footer">
+          <button class="btn-outline" id="logoutBtn" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle con Specs Técnicas estilo Wallpaper Engine -->
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-card modal-wide">
+      <button class="modal-close" data-close="detailModal" type="button">×</button>
+      <div class="detail-layout">
+        <div class="detail-media" id="detailMedia"></div>
+        <div class="detail-panel">
+          <div class="detail-badges" id="detailBadges"></div>
+          <h2 id="detailTitle"></h2>
+          <p class="detail-author" id="detailAuthor"></p>
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <!-- Specs técnicas -->
+          <div class="specs-grid" id="detailSpecs"></div>
+          <div id="detailQualityBox" class="quality-box compact" hidden></div>
+          <div class="resonance-box">
+            <span class="res-label">Resonancia</span>
+            <div class="diamond-row" id="diamondRateRow" aria-label="Calificar de 1 a 5 diamantes">
+              <button type="button" data-score="1" title="Bruma">◆</button>
+              <button type="button" data-score="2" title="Chispa">◆</button>
+              <button type="button" data-score="3" title="Órbita">◆</button>
+              <button type="button" data-score="4" title="Pulso">◆</button>
+              <button type="button" data-score="5" title="Eclipse">◆</button>
+            </div>
+            <span class="muted-small" id="diamondRateMeta">Sin votos</span>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn-primary btn-block" id="applyBtn" type="button">Apply wallpaper</button>
+            <button class="btn-outline" id="sddmApplyBtn" type="button" title="Generar y aplicar como pantalla de inicio SDDM">SDDM</button>
+            <button class="btn-outline" id="likeBtn" type="button">♥ <span id="likeCount">0</span></button>
+            <button class="btn-outline" id="deleteBtn" type="button">Eliminar</button>
+          </div>
+
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="engine" type="button">Motor</button>
+            <button class="tab-btn" data-tab="boards" type="button">Tableros</button>
+            <button class="tab-btn" data-tab="community" type="button">Comunidad</button>
+          </div>
+
+          <div class="tab-pane" data-pane="engine">
+            <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn-outline" id="inspectPropsBtn" type="button">Leer propiedades WE</button>
+              <span class="muted-small" id="propsOutput" style="margin:0;white-space:pre-wrap;font-size:0.72rem;"></span>
+            </div>
+            <label class="field-label">Monitor destino
+              <select id="detailMonitor" class="input-field"></select>
+            </label>
+            <label class="checkbox-row" id="spanWrap">
+              <input type="checkbox" id="spanCheckbox" />
+              <span>Expandir en todos los monitores (<code>--screen-span</code>)</span>
+            </label>
+            <div id="animatedControls" class="control-grid" style="margin-top:12px;">
+              <label class="field-label">FPS <input id="overrideFps" type="number" min="5" max="144" class="input-field" /></label>
+              <label class="field-label">Escalado
+                <select id="overrideScaling" class="input-field"><option value="fill">fill</option><option value="fit">fit</option><option value="stretch">stretch</option><option value="default">default</option></select>
+              </label>
+              <label class="field-label">Volumen (%) <input id="overrideVolume" type="number" min="0" max="100" step="5" class="input-field" /></label>
+              <label class="checkbox-row" style="align-self:end;padding-bottom:8px;"><input type="checkbox" id="overrideSilent" /><span>Silenciar</span></label>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="boards" hidden>
+            <div class="board-chips" id="detailBoardChips"></div>
+            <div id="quickEffectsBar" style="margin:12px 0;padding:10px;border-radius:10px;border:1px solid rgba(131,170,255,.18);background:rgba(131,170,255,.04);" hidden>
+              <div class="ns-label" style="margin-bottom:6px;">QUICK EFFECTS (PREVIEW EN VIVO)</div>
+              <div id="quickEffectChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <button type="button" class="chip active" data-fx="none">Original</button>
+                <button type="button" class="chip" data-fx="blur">Blur suave</button>
+                <button type="button" class="chip" data-fx="vignette">Viñeta</button>
+                <button type="button" class="chip" data-fx="dim">Nocturno</button>
+                <button type="button" class="chip" data-fx="warm">Cálido</button>
+                <button type="button" class="chip" data-fx="cool">Frío</button>
+                <button type="button" class="chip" data-fx="bw">B / N</button>
+              </div>
+              <button type="button" class="btn-outline" id="applyQuickEffectBtn" style="width:100%;">Aplicar con efecto seleccionado</button>
+            </div>
+            <button type="button" class="btn-outline" id="reportWallpaperBtn" style="margin-top:8px;width:100%;font-size:12px;opacity:.85;">⚑ Reportar obra / derechos de autor</button>
+            <div class="ns-label" style="margin:12px 0 6px;">PLAYLISTS</div>
+            <div class="board-chips" id="detailPlaylistChips"></div>
+          </div>
+
+          <div id="relatedWrap" class="related-wrap" hidden>
+            <div class="ns-label" style="margin-bottom:6px;">MÁS PARECIDOS</div>
+            <div id="relatedStrip" class="related-strip"></div>
+          </div>
+          <div class="tab-pane" data-pane="community" hidden>
+            <form id="commentForm" class="form-stack" style="margin-top:0;">
+              <div class="comment-row">
+                <input id="commentBody" class="input-field" type="text" placeholder="Escribí un comentario..." required />
+                <button class="btn-outline" type="submit">Enviar</button>
+              </div>
+            </form>
+            <div class="comments-list" id="commentsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Publicar (Fondo o Plugin) -->
+  <div class="modal-backdrop" id="uploadModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close="uploadModal" type="button">×</button>
+      <h2>Publicar en AETHER × WallPin</h2>
+      <div class="tabs-bar" style="margin-top:12px;">
+        <button class="tab-btn active" id="modeWallpaperTab" type="button">Fondo (estático / video / WE)</button>
+        <button class="tab-btn" id="modePluginTab" type="button">Plugin (.zip con plugin.json)</button>
+      </div>
+
+      <form id="uploadForm" class="form-stack">
+        <label class="dropzone" id="dropzone">
+          <input id="uploadFile" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.mp4,.webm,.mov,.mkv,.gif,.zip" required />
+          <span id="dropzoneLabel">Arrastrá tu imagen, video o escena .zip aquí</span>
+        </label>
+        <div id="uploadQualityBox" class="quality-box" hidden>
+          <div class="quality-preview-wrap" id="uploadPreviewWrap"></div>
+          <div class="quality-info" id="uploadQualityInfo"></div>
+        </div>
+        <div class="control-grid">
+          <label class="field-label">Título * <input id="uploadTitle" class="input-field" type="text" placeholder="ej. Noche en Neo-Tokyo" required /></label>
+          <label class="field-label">Calidad declarada
+            <select id="uploadQualityTier" class="input-field">
+              <option value="auto">Detectar automático</option>
+              <option value="8K">8K (7680×4320)</option>
+              <option value="4K">4K UHD (3840×2160)</option>
+              <option value="2K">2K QHD (2560×1440)</option>
+              <option value="1080p">Full HD (1920×1080)</option>
+              <option value="768p">HD / Laptop (1366×768)</option>
+            </select>
+          </label>
+          <label class="field-label">Clasificación
+            <select id="uploadRating" class="input-field">
+              <option value="everyone" data-i18n="filter_everyone">Everyone</option>
+              <option value="questionable" data-i18n="filter_questionable">Questionable</option>
+              <option value="mature" data-i18n="filter_mature">Mature</option>
+            </select>
+          </label>
+        </div>
+        <label class="field-label">Descripción <textarea id="uploadDesc" class="input-field" rows="2" placeholder="Contá brevemente la estética, paleta o animación del fondo"></textarea></label>
+        <div class="control-grid">
+          <label class="field-label">Etiquetas (coma) <input id="uploadTags" class="input-field" type="text" placeholder="estetico, neon, minimal, 4k" /></label>
+          <label class="field-label">Miniatura opcional <input id="uploadThumb" class="input-field" type="file" accept=".png,.jpg,.jpeg,.webp" /></label>
+        </div>
+
+        <div class="panel-card" style="padding:12px;margin-top:4px;border:1px solid rgba(131,170,255,.22);border-radius:12px;background:rgba(131,170,255,.05);">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.03em;margin-bottom:8px;color:#9ec0ff;">DERECHOS DE AUTOR Y ATRIBUCIÓN (REGLA DE ORO)</div>
+          <div class="control-grid">
+            <label class="field-label">Autor / Artista <input id="uploadAuthor" class="input-field" type="text" placeholder="Tu nombre o el del artista original" /></label>
+            <label class="field-label">Licencia
+              <select id="uploadLicense" class="input-field">
+                <option value="Propia / OC">Propia / Creación original</option>
+                <option value="CC0 (Dominio público)">CC0 (Dominio público)</option>
+                <option value="CC BY 4.0 (Con crédito)">CC BY 4.0 (Con crédito)</option>
+                <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
+                <option value="Uso personal con permiso">Uso personal con permiso</option>
+                <option value="Fan art con crédito">Fan art con crédito</option>
+              </select>
+            </label>
+          </div>
+          <div class="control-grid" style="margin-top:6px;">
+            <label class="field-label">Redes del autor (URL) <input id="uploadAuthorUrl" class="input-field" type="url" placeholder="https://instagram.com/artista" /></label>
+            <label class="field-label">Origen / Fuente (URL) <input id="uploadSourceUrl" class="input-field" type="url" placeholder="https://github.com/... o sitio original" /></label>
+          </div>
+          <div class="checkbox-grid" style="margin-top:8px;">
+            <label class="checkbox-row"><input id="uploadIsOriginal" type="checkbox" /><span>Es obra original mía</span></label>
+            <label class="checkbox-row"><input id="uploadCopyrightOk" type="checkbox" required /><span>Confirmo derechos, permiso o crédito válido *</span></label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-outline" type="button" data-close="uploadModal">Cancelar</button>
+          <button class="btn-primary" type="submit">Publicar fondo</button>
+        </div>
+      </form>
+
+      <form id="pluginForm" class="form-stack" hidden>
+        <p class="muted-small">Subí un archivo <code>.zip</code> con <code>plugin.json</code>.</p>
+        <label class="dropzone">
+          <input id="pluginFile" type="file" accept=".zip" required />
+          <span id="pluginDropzoneLabel">Seleccioná el paquete .zip del plugin</span>
+        </label>
+        <div class="modal-footer">
+          <button class="btn-outline" type="button" data-close="uploadModal">Cancelar</button>
+          <button class="btn-primary" type="submit">Instalar plugin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Settings -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close="settingsModal" type="button">×</button>
+      <h2 data-i18n="settings_title">Ajustes del motor</h2>
+      <form id="settingsForm" class="form-stack">
+        <div class="control-grid">
+          <label class="field-label">Binario para escenas animadas (opcional) <input id="setEngineBin" class="input-field" type="text" /></label>
+          <label class="field-label">Backend estático
+            <select id="setStaticBackend" class="input-field"><option value="auto">Automático</option><option value="awww">awww (Wayland moderno)</option><option value="swww">swww</option><option value="swaybg">swaybg</option><option value="plasma-apply-wallpaperimage">KDE</option><option value="gsettings">GNOME</option><option value="feh">feh</option></select>
+          </label>
+        </div>
+        <label class="field-label"><span data-i18n="lang_label">Idioma del sistema</span>
+          <select id="setLanguage" class="input-field">
+            <option value="es">Español (ES)</option>
+            <option value="en">English (EN)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="ru">Русский (RU)</option>
+            <option value="zh">中文 (ZH)</option>
+            <option value="hi">हिन्दी (HI)</option>
+          </select>
+        </label>
+        <label class="field-label">Carpeta de descargas global (<code>WALLPIN_DOWNLOAD_DIR</code>)
+          <input id="setDownloadDir" class="input-field" type="text" placeholder="~/Pictures/WallPin (se pasa a todos los plugins)" />
+        </label>
+        <label class="field-label">Carpetas locales para escanear (separadas por coma)
+          <input id="setLocalScanDirs" class="input-field" type="text" placeholder="~/Wallpapers, ~/Pictures" />
+        </label>
+        <label class="field-label">Ruta de assets para escenas WE (opcional) <input id="setAssetsDir" class="input-field" type="text" /></label>
+        <div class="control-grid">
+          <label class="field-label">Tema automático (post_apply)
+            <select id="setThemeHook" class="input-field">
+              <option value="none">Desactivado</option>
+              <option value="matugen">matugen (Material You)</option>
+              <option value="wallust">wallust</option>
+              <option value="pywal">pywal (wal)</option>
+            </select>
+          </label>
+          <label class="field-label">URL Tienda Cloud (catalog.json)
+            <input id="setStoreRepoUrl" class="input-field" type="url" placeholder="https://tu-usuario.github.io/wallpin-store/catalog.json" />
+          </label>
+          <label class="field-label">Hook personalizado ($WALLPAPER)
+            <input id="setPostApplyCmd" class="input-field" type="text" placeholder="ej: pkill -SIGUSR2 waybar" />
+          </label>
+        </div>
+        <div class="control-grid">
+          <label class="field-label">FPS <input id="setFps" class="input-field" type="number" min="5" max="144" /></label>
+          <label class="field-label">hwdec <select id="setHwdec" class="input-field"><option value="auto">auto</option><option value="nvdec-copy">nvdec-copy</option><option value="no">no</option></select></label>
+          <label class="field-label">Pausa inteligente (todos los escritorios)
+            <select id="setSmartPauseMode" class="input-field">
+              <option value="pause">SIGSTOP/SIGCONT (0% CPU/GPU)</option>
+              <option value="static">Bajar a estático (libera RAM)</option>
+              <option value="off">Desactivado</option>
+            </select>
+          </label>
+        </div>
+        <label class="field-label">Apps que pausan el fondo animado (coma)
+          <input id="setPauseApps" class="input-field" type="text" placeholder="obs,blender,gamescope,lutris,wine" />
+        </label>
+        <div class="checkbox-grid">
+          <label class="checkbox-row"><input id="setSilent" type="checkbox" /><span>Silenciar por defecto</span></label>
+          <label class="checkbox-row"><input id="setNvidiaFix" type="checkbox" /><span>Fix NVIDIA OpenGL</span></label>
+          <label class="checkbox-row"><input id="setNoMouse" type="checkbox" /><span>Desactivar mouse</span></label>
+          <label class="checkbox-row"><input id="setNoParallax" type="checkbox" /><span>Desactivar parallax</span></label>
+          <label class="checkbox-row"><input id="setBatteryEco" type="checkbox" /><span>Modo Eco automático en batería</span></label>
+          <label class="checkbox-row"><input id="setSyncSddm" type="checkbox" /><span>Sincronizar tema SDDM al aplicar</span></label>
+          <label class="checkbox-row"><input id="setAutoRotate" type="checkbox" /><span>Auto-rotar playlist activa en segundo plano</span></label>
+          <label class="checkbox-row"><input id="setAutostart" type="checkbox" /><span>Iniciar Aether con la sesión (autostart)</span></label>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-outline" type="button" id="exportSettingsBtn">Exportar JSON</button>
+          <label class="btn-outline" style="cursor:pointer;display:inline-flex;align-items:center;">Importar JSON
+            <input id="importSettingsInput" type="file" accept=".json" hidden />
+          </label>
+          <button class="btn-outline" type="button" data-close="settingsModal">Cerrar</button>
+          <button class="btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

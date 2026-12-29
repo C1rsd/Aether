@@ -1,0 +1,12 @@
+name = "aether-cloud-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "AETHER_BUCKET"
+bucket_name = "aether-wallpapers"
+
+[[d1_databases]]
+binding = "AETHER_DB"
+database_name = "aether-db"
+database_id = "REEMPLAZAR_CON_TU_DATABASE_ID"

@@ -1,0 +1,15 @@
+{
+  "id": "shader-clock-plugin",
+  "name": "Reloj Ambiental Minimal",
+  "version": "2.3.1",
+  "author": "Comunidad AETHER × WallPin",
+  "description": "Plugin de ejemplo compatible con AETHER × WallPin v2.3.1.0 (tanto en modo Web como en modo nativo Slint).",
+  "entry": "linux-wallpaperengine",
+  "args": ["--silent", "--fps", "30"],
+  "kind": "plugin",
+  "tags": ["minimal", "reloj", "plugin", "aether"],
+  "properties": [
+    { "name": "accent", "label": "Color de acento", "type": "color", "default": "#83aaff" },
+    { "name": "speed", "label": "Velocidad", "type": "slider", "min": 0.2, "max": 3.0, "default": 1.0 }
+  ]
+}

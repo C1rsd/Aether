@@ -1,0 +1,27 @@
+# Build and editor artifacts
+target/
+**/target/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.tmp
+.env
+
+# Local application data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+uploads/
+thumbs/
+plugins/
+workshop_extracted/
+sddm-theme/
+
+# Binary plugins and caches
+*.zip
+*.pyc
+__pycache__/
